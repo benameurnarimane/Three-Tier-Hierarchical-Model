@@ -37,4 +37,4 @@ The network deployment leverages precise classless boundary schemes mapped to is
 End-to-end multi-segment loop communication verified successfully. Distributed client host instances successfully execute full automated DHCP handshakes and maintain stable ICMP echo response sequences out to global internet testing addresses (`8.8.8.8`) through active translated boundary paths.
 
 ### 💻 Connectivity Test Screenshot:
-![VPC Ping and DHCP Test](VPC ping.png)
+![VPC Ping and DHCP Test](VPC_Ping.png)
