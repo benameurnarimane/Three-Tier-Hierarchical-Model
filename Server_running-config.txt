@@ -1,0 +1,88 @@
+Server#show running-config
+Building configuration...
+
+Current configuration : 3766 bytes
+!
+! Last configuration change at 14:18:45 UTC Wed Jul 8 2026
+!
+version 17.12
+service timestamps debug datetime msec
+service timestamps log datetime msec
+!
+hostname Server
+!
+boot-start-marker
+boot-end-marker
+!
+no aaa new-model
+!
+ip audit notify log
+ip audit po max-events 100
+no ip domain lookup
+ip cef
+login on-success log
+no ipv6 cef
+!
+vtp version 1
+multilink bundle-name authenticated
+!
+memory free low-watermark processor 80589
+!
+spanning-tree mode rapid-pvst
+spanning-tree extend system-id
+enable secret 9 $9$cDLRMyL8ASTW9k$hRwHsmvt1K6U8IFQVLgK2Bfxd5YgMUCj5Ea717ue27w
+!
+vlan internal allocation policy ascending
+!
+interface Ethernet0/0
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface Ethernet0/1
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface Ethernet0/2
+ switchport access vlan 60
+ switchport mode access
+!
+interface Ethernet0/3
+ switchport access vlan 60
+ switchport mode access
+!
+interface Ethernet1/0
+ switchport access vlan 60
+ switchport mode access
+!
+interface Ethernet1/1
+ switchport access vlan 60
+ switchport mode access
+!
+interface Ethernet1/2
+ switchport access vlan 60
+ switchport mode access
+!
+interface Ethernet1/3
+ switchport access vlan 60
+ switchport mode access
+!
+ip forward-protocol nd
+!
+ip http server
+ip http secure-server
+ip ssh bulk-mode 131072
+!
+control-plane
+!
+banner motd ^CAuthorized Access Only!^C
+!
+line con 0
+ password ccna
+ logging synchronous
+ login
+line aux 0
+line vty 0 4
+ login
+ transport input ssh
+!
+end

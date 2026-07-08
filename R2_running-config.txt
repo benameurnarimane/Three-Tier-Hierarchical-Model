@@ -1,0 +1,108 @@
+R2#show running-config
+Building configuration...
+
+Current configuration : 4350 bytes
+!
+version 17.12
+service timestamps debug datetime msec
+service timestamps log datetime msec
+!
+hostname R2
+!
+boot-start-marker
+boot-end-marker
+!
+no aaa new-model
+!
+no ip domain lookup
+ip domain name nari.com
+ip cef
+login on-success log
+no ipv6 cef
+!
+multilink bundle-name authenticated
+!
+memory free low-watermark processor 81225
+!
+spanning-tree mode rapid-pvst
+!
+enable secret 9 $9$gW39iggwm2tMhU$looSZTTl06NJljEQHTHWZzcJwTGZDsboJniCKJDYkVQ
+!
+username admin secret 9 $9$VrUpwb/CutSONE$nHpGT8jtu6qMg3mHHDl3i3eTfYTvOeoForPTdjJ952Q
+!
+interface Ethernet0/0
+ ip address 172.16.3.154 255.255.255.252
+ ip nat inside
+!
+interface Ethernet0/1
+ ip address 172.16.3.158 255.255.255.252
+ ip nat inside
+!
+interface Ethernet0/2
+ ip address 172.16.3.162 255.255.255.252
+ ip nat inside
+!
+interface Ethernet0/3
+ no ip address
+ shutdown
+!
+interface Serial1/0
+ ip address 195.136.17.13 255.255.255.252
+ ip nat outside
+ serial restart-delay 0
+!
+interface Serial1/1
+ ip address 195.136.17.9 255.255.255.252
+ ip nat outside
+ serial restart-delay 0
+!
+interface Serial1/2
+ no ip address
+ shutdown
+ serial restart-delay 0
+!
+interface Serial1/3
+ no ip address
+ shutdown
+ serial restart-delay 0
+!
+router ospf 1
+ router-id 4.4.4.4
+ network 172.16.3.152 0.0.0.3 area 0
+ network 172.16.3.156 0.0.0.3 area 0
+ network 172.16.3.160 0.0.0.3 area 0
+ network 195.136.17.8 0.0.0.3 area 0
+ network 195.136.17.12 0.0.0.3 area 0
+ default-information originate always
+!
+ip forward-protocol nd
+!
+ip http server
+ip http secure-server
+ip nat inside source list 1 interface Serial1/1 overload
+ip route 0.0.0.0 0.0.0.0 Serial1/0
+ip route 0.0.0.0 0.0.0.0 Serial1/1
+ip ssh bulk-mode 131072
+!
+ip access-list standard 1
+ 10 permit 172.16.1.0 0.0.0.127
+ 20 permit 172.16.1.128 0.0.0.127
+ 30 permit 172.16.2.0 0.0.0.127
+ 40 permit 172.16.2.128 0.0.0.127
+ 50 permit 172.16.3.0 0.0.0.127
+ 60 permit 172.16.0.0 0.0.255.255
+!
+control-plane
+!
+banner motd ^CAuthorized Access Only!^C
+!
+line con 0
+ password ccna
+ logging synchronous
+ login
+line aux 0
+line vty 0 4
+ login local
+ transport input ssh
+!
+end

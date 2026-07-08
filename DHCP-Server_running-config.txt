@@ -1,0 +1,133 @@
+Building configuration...
+
+Current configuration : 6999 bytes
+!
+! Last configuration change at 05:40:56 UTC Wed Jul 8 2026
+!
+version 17.3
+service timestamps debug datetime msec
+service timestamps log datetime msec
+service call-home
+platform qfp utilization monitor load 80
+platform punt-keepalive disable-kernel-core
+platform console serial
+!
+hostname DHCP-SERVER
+!
+boot-start-marker
+boot-end-marker
+!
+no aaa new-model
+!
+ip dhcp excluded-address 172.16.1.1 172.16.1.10
+ip dhcp excluded-address 172.16.1.129 172.16.1.140
+ip dhcp excluded-address 172.16.2.1 172.16.2.10
+ip dhcp excluded-address 172.16.2.129 172.16.2.140
+ip dhcp excluded-address 172.16.3.1 172.16.3.10
+!
+ip dhcp pool Sales_pool
+ network 172.16.1.0 255.255.255.128
+ default-router 172.16.1.126
+ dns-server 172.16.3.131
+!
+ip dhcp pool HR_Pool
+ network 172.16.1.128 255.255.255.128
+ default-router 172.16.1.254
+ dns-server 172.16.3.131
+!
+ip dhcp pool Finance_Pool
+ network 172.16.2.0 255.255.255.128
+ default-router 172.16.2.126
+ dns-server 172.16.3.131
+!
+ip dhcp pool Admin_Pool
+ network 172.16.2.128 255.255.255.128
+ default-router 172.16.2.254
+ dns-server 172.16.3.131
+!
+ip dhcp pool ICT_Pool
+ network 172.16.3.0 255.255.255.128
+ default-router 172.16.3.1
+ dns-server 172.16.3.131
+!
+ip dhcp pool vlan60_pool
+ default-router 172.16.3.142
+!
+ip dhcp pool Name_Of_Your_Pool
+!
+login on-success log
+!
+subscriber templating
+!
+multilink bundle-name authenticated
+!
+license udi pid CSR1000V sn 9HB6CP13KS8
+diagnostic bootup level minimal
+memory free low-watermark processor 71477
+!
+spanning-tree extend system-id
+!
+redundancy
+!
+interface GigabitEthernet1
+ ip address 172.16.3.132 255.255.255.240
+ ip ospf mtu-ignore
+ negotiation auto
+ no mop enabled
+ no mop sysid
+!
+interface GigabitEthernet2
+ no ip address
+ shutdown
+ negotiation auto
+ no mop enabled
+ no mop sysid
+!
+interface GigabitEthernet3
+ no ip address
+ shutdown
+ negotiation auto
+ no mop enabled
+ no mop sysid
+!
+interface GigabitEthernet4
+ no ip address
+ shutdown
+ negotiation auto
+ no mop enabled
+ no mop sysid
+!
+router ospf 1
+ network 172.16.3.128 0.0.0.15 area 0
+!
+ip forward-protocol nd
+ip http server
+ip http authentication local
+ip http secure-server
+!
+ip route 0.0.0.0 0.0.0.0 172.16.3.142
+!
+control-plane
+!
+line con 0
+ stopbits 1
+line vty 0 4
+ login
+ transport input ssh
+!
+call-home
+ ! If contact email address in call-home is configured as sch-smart-licensing@cisco.com
+ ! the email address configured in Cisco Smart License Portal will be used as contact email address to send SCH notifications.
+ contact-email-addr sch-smart-licensing@cisco.com
+ profile "CiscoTAC-1"
+  active
+  destination transport-method http
+!
+end
+
+! ---------------------------------------------------------
+! Live verification (captured from console session)
+! ---------------------------------------------------------
+DHCP-SERVER#
+*Jul  8 06:09:26.074: %OSPF-5-ADJCHG: Process 1, Nbr 1.1.1.1 on GigabitEthernet1 from LOADING to FULL, Loading Done
+*Jul  8 06:09:33.882: %OSPF-5-ADJCHG: Process 1, Nbr 2.2.2.2 on GigabitEthernet1 from LOADING to FULL, Loading Done

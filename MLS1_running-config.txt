@@ -1,0 +1,157 @@
+MLS1#show running-config
+Building configuration...
+
+Current configuration : 5298 bytes
+!
+! Last configuration change at 05:37:24 UTC Wed Jul 8 2026
+!
+version 17.12
+service timestamps debug datetime msec
+service timestamps log datetime msec
+service password-encryption
+!
+hostname MLS1
+!
+boot-start-marker
+boot-end-marker
+!
+no aaa new-model
+!
+ip dhcp excluded-address 172.16.1.1 172.16.1.10
+ip dhcp excluded-address 172.16.1.129 172.16.1.138
+!
+ip dhcp pool Sales
+ network 172.16.1.0 255.255.255.128
+ default-router 172.16.1.1
+!
+ip dhcp pool HR
+ network 172.16.1.128 255.255.255.128
+ default-router 172.16.1.129
+!
+ip dhcp pool Finance
+ network 172.16.2.0 255.255.255.128
+ default-router 172.16.2.1
+!
+ip dhcp pool Admin
+ network 172.16.2.128 255.255.255.128
+ default-router 172.16.2.129
+!
+ip audit notify log
+ip audit po max-events 100
+ip domain name nari.com
+ip cef
+login on-success log
+no ipv6 cef
+!
+vtp version 1
+multilink bundle-name authenticated
+!
+memory free low-watermark processor 80589
+!
+spanning-tree mode rapid-pvst
+spanning-tree extend system-id
+enable password 7 070C22424F
+!
+username admin secret 9 $9$DsCrl0Ab7Xp4IU$DO2UgL7PPR36Qe.F/XKD3KI9qD3nueV6lAYTY3/g7WE
+!
+vlan internal allocation policy ascending
+!
+interface Ethernet0/0
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface Ethernet0/1
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface Ethernet0/2
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface Ethernet0/3
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface Ethernet1/0
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface Ethernet1/1
+!
+interface Ethernet1/2
+ no switchport
+ ip address 172.16.3.145 255.255.255.252
+!
+interface Ethernet1/3
+ no switchport
+ ip address 172.16.3.153 255.255.255.252
+!
+interface Vlan1
+ no ip address
+ ip helper-address 172.16.3.130
+!
+interface Vlan10
+ no ip address
+ ip helper-address 172.16.3.130
+!
+interface Vlan20
+ ip address 172.16.1.129 255.255.255.128
+ ip helper-address 172.16.3.132
+!
+interface Vlan30
+ ip address 172.16.2.1 255.255.255.128
+ ip helper-address 172.16.3.132
+!
+interface Vlan40
+ ip address 172.16.2.129 255.255.255.128
+ ip helper-address 172.16.3.132
+!
+interface Vlan50
+ ip address 172.16.3.1 255.255.255.128
+ ip helper-address 172.16.3.132
+!
+interface Vlan60
+ ip address 172.16.3.129 255.255.255.240
+ ip helper-address 172.16.3.132
+ standby 60 ip 172.16.3.142
+ standby 60 priority 110
+ standby 60 preempt
+ ip ospf mtu-ignore
+!
+router ospf 1
+ router-id 2.2.2.2
+ network 172.16.1.0 0.0.0.127 area 0
+ network 172.16.1.128 0.0.0.127 area 0
+ network 172.16.2.0 0.0.0.127 area 0
+ network 172.16.2.128 0.0.0.127 area 0
+ network 172.16.3.0 0.0.0.127 area 0
+ network 172.16.3.128 0.0.0.15 area 0
+ network 172.16.3.144 0.0.0.3 area 0
+ network 172.16.3.152 0.0.0.3 area 0
+!
+ip forward-protocol nd
+!
+ip http server
+ip http secure-server
+ip ssh bulk-mode 131072
+!
+control-plane
+!
+banner motd ^C Unauthorized access !!^C
+!
+line con 0
+ password 7 110A1A0B16
+ logging synchronous
+ login
+line aux 0
+line vty 0 4
+ login local
+ transport input ssh
+!
+end
+
+! ---------------------------------------------------------
+! Live verification note (captured from console session)
+! ---------------------------------------------------------
+! %IP-4-DUPADDR: Duplicate address 172.16.3.1 on Vlan50 was detected during
+! HSRP failover testing on Vlan60 (standby group) between MLS1 and MLS2.
